@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auction House — buy and sell on Tari</title>
+  <meta name="description" content="A marketplace for Tari assets. List an item, bid in tTARI, and settle when time runs out — outbid bidders get their money back straight away.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="#/">Auction<span>House</span></a>
+      <div class="header-right">
+        <span class="wallet-chip">Balance: <strong id="wallet-balance">—</strong></span>
+        <div class="mode-toggle" role="group" aria-label="Mode">
+          <button type="button" data-mode-btn="demo" class="active" aria-pressed="true">Demo</button>
+          <button type="button" data-mode-btn="live" aria-pressed="false">Live</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="notice" class="notice" hidden></div>
+
+  <main id="view" aria-live="polite"></main>
+
+  <script src="demo.js"></script>
+  <script src="live.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

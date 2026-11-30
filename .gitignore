@@ -1,0 +1,6 @@
+bin/
+template/target/
+*.log
+.walletd-keyring-password
+.console-wallet-password
+STATUS.md

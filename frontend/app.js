@@ -109,21 +109,111 @@
 
   // ---------------------------------------------------------------- live view
 
-  function liveNoticeHtml() {
+  // Live mode reads the REAL auction from the Esmeralda indexer (see
+  // live.js). This is read-only: placing a bid or settling from this page
+  // needs a wallet that can sign Ootle transactions, and there is no Ootle
+  // wallet for phones yet (Sapient is desktop Chrome only).
+  var liveLoaded = null;
+
+  function shortAddr(addr) {
+    var s = String(addr || '');
+    return s.length > 22 ? s.slice(0, 12) + '…' + s.slice(-6) : s;
+  }
+
+  function liveViewHtml() {
+    if (liveLoaded && liveLoaded.ok) {
+      var a = liveLoaded.auction;
+      var status = a.settled ? 'Settled' : 'Open';
+      var bidLine =
+        a.highestBidder === null
+          ? 'No bids yet — reserve ' + fmtTari(a.reserve)
+          : 'Current bid <strong>' +
+            fmtTari(a.highestBid) +
+            '</strong> · bidder ' +
+            esc(shortAddr(a.highestBidder.pubkey));
+      var epochLine =
+        liveLoaded.epoch !== null
+          ? 'Deadline: epoch ' +
+            a.deadlineEpoch +
+            ' (chain is at epoch ' +
+            liveLoaded.epoch +
+            ')'
+          : 'Deadline: epoch ' + a.deadlineEpoch;
+      return (
+        '<section class="card live-card">' +
+        '<h2>Live on Esmeralda</h2>' +
+        '<p>This is the real auction, read straight from the chain — not a simulation.</p>' +
+        '<p><strong>Item:</strong> ' +
+        fmtTari(liveLoaded.itemAmount) +
+        ' in tTARI, held by the auction itself.</p>' +
+        '<p><strong>Status:</strong> ' +
+        status +
+        ' · ' +
+        bidLine +
+        '</p>' +
+        '<p class="muted">' +
+        epochLine +
+        '<br>Auction: <code>' +
+        esc(shortAddr(a.componentAddress)) +
+        '</code><br>Template: <code>' +
+        esc(shortAddr(a.templateAddress)) +
+        '</code></p>' +
+        '<p class="muted">Bidding from this page needs a wallet that can sign Ootle transactions. ' +
+        'There is no Ootle wallet for phones yet (Sapient is desktop Chrome only), ' +
+        'so this page is read-only for now. Bids and settles on the real auction run through the project wallet.</p>' +
+        '<p><button class="btn btn-primary" data-action="go-demo">Switch to demo mode</button></p>' +
+        '</section>'
+      );
+    }
+    if (liveLoaded && !liveLoaded.ok) {
+      return (
+        '<section class="card live-card">' +
+        '<h2>Live mode could not load</h2>' +
+        '<p>' +
+        esc(liveLoaded.error) +
+        '</p>' +
+        '<p class="muted">The live auction is still on the chain — this page just could not reach the indexer right now. Try again in a moment.</p>' +
+        '<p><button class="btn btn-primary" data-action="go-demo">Switch to demo mode</button> ' +
+        '<button class="btn btn-ghost" data-action="retry-live">Try live again</button></p>' +
+        '</section>'
+      );
+    }
     return (
       '<section class="card live-card">' +
-      '<h2>Live mode is not connected</h2>' +
-      '<p>This app is running in demo mode on a simulated marketplace. ' +
-      'No live connection exists yet, so nothing here is a real transaction.</p>' +
-      '<p>To connect live mode, the app needs:</p>' +
-      '<ul>' +
-      '<li>The Sapient wallet (desktop Chrome) or the community <code>ootle-sdk-ts</code> package.</li>' +
-      '<li>The Esmeralda testnet indexer and the published template address.</li>' +
-      '<li>A funded wallet — tTARI for bids and fees (see <code>live.js</code>).</li>' +
-      '</ul>' +
+      '<h2>Live on Esmeralda</h2>' +
+      '<p>Reading the real auction from the chain…</p>' +
       '<p><button class="btn btn-primary" data-action="go-demo">Switch to demo mode</button></p>' +
       '</section>'
     );
+  }
+
+  function loadLive() {
+    if (liveLoaded) return;
+    liveLoaded = { loading: true };
+    AuctionLive.getAuction()
+      .then(function (a) {
+        return Promise.all([
+          a,
+          AuctionLive.getVaultAmount(a.itemVault),
+          AuctionLive.getCurrentEpoch(),
+        ]);
+      })
+      .then(function (parts) {
+        liveLoaded = {
+          ok: true,
+          auction: parts[0],
+          itemAmount: parts[1],
+          epoch: parts[2],
+        };
+        if (mode === 'live') render();
+      })
+      .catch(function (err) {
+        liveLoaded = {
+          ok: false,
+          error: (err && err.message) || 'Could not read the live auction.',
+        };
+        if (mode === 'live') render();
+      });
   }
 
   // -------------------------------------------------------------- list view
@@ -455,7 +545,8 @@
     var hash = location.hash || '#/';
     var html;
     if (mode === 'live') {
-      html = liveNoticeHtml();
+      html = liveViewHtml();
+      loadLive();
     } else if (hash.indexOf('#/listing/') === 0) {
       html = detailView(hash.slice('#/listing/'.length));
     } else if (hash === '#/create') {
@@ -526,6 +617,12 @@
 
     if (action === 'go-demo') {
       setMode('demo');
+      return;
+    }
+
+    if (action === 'retry-live') {
+      liveLoaded = null;
+      render();
       return;
     }
 

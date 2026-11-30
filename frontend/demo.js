@@ -59,10 +59,10 @@
       listings: [
         {
           id: 'l1',
-          name: 'Aurora Fox',
+          name: 'MTK Token Bundle',
           description:
-            'Original digital painting of a fox beneath the aurora. One of one, painted by Mara over three nights.',
-          image: 'https://picsum.photos/seed/aurora-fox/800/600',
+            '1,000 MTK fungible tokens, issued on Tari with the Token Factory, sold as one lot. The winner receives the full bundle on settle.',
+          image: 'https://picsum.photos/seed/mtk-bundle/800/600',
           seller: 'Mara',
           sellerIsUser: false,
           reserve: 40,
@@ -83,10 +83,10 @@
         },
         {
           id: 'l2',
-          name: 'Starlight Relic',
+          name: 'Leather Wallet',
           description:
-            'A rare glowing relic, said to hum near old Tari vaults. Recovered from a sealed cache, verified genuine.',
-          image: 'https://picsum.photos/seed/starlight-relic/800/600',
+            'Handmade leather wallet, cut and stitched by Pip. Ships to the winner after settle.',
+          image: 'https://picsum.photos/seed/leather-wallet/800/600',
           seller: 'Pip',
           sellerIsUser: false,
           reserve: 120,

@@ -23,6 +23,14 @@ One component = one auction.
   returns to the seller.
 - `cancel` — seller only, before any bid has been placed. Returns the item.
 
+## Live on Esmeralda
+
+- Template: `template_796bddcf6295a0ffb520d61518c12b53a6b74341ea48b0918933ead2e4e51b94`
+- Site: https://canyahale.github.io/tari-auction-house/ — Live mode reads the
+  real auction straight from the chain.
+- Current auction: `component_742a32ebb0561fb0a26e4526f104dd9a2d586db694e4919fca308410ef7eaeb2`
+  — 0.5 tTARI item, reserve 0.1 tTARI, deadline epoch 13565, no bids yet.
+
 ## Layout
 
 - `template/` — the Rust Ootle template (`tari_template_lib`). Tests 9/9 pass
@@ -30,8 +38,8 @@ One component = one auction.
   settle guards, cancel rules.
 - `frontend/` — plain HTML/CSS/JS, no build step. Demo mode simulates the
   exact on-chain state machine (same check order, same error messages, same
-  1% fee) with 3 seeded listings; live mode talks to a published template
-  once one exists on Esmeralda.
+  1% fee) with 3 seeded listings; live mode reads the real auction from the
+  published template on Esmeralda.
 
 ## Build the template
 

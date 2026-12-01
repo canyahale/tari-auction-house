@@ -10,8 +10,8 @@
  *  - The template is published on Esmeralda:
  *    template_796bddcf6295a0ffb520d61518c12b53a6b74341ea48b0918933ead2e4e51b94
  *  - A real auction component exists, created by the project wallet:
- *    component_8eb52896ab373904627bde309f402269076fd9f5cddd215197bafa2d7d4b8265
- *    (item: 0.5 tTARI, reserve 0.1 tTARI, deadline epoch 13532).
+ *    component_742a32ebb0561fb0a26e4526f104dd9a2d586db694e4919fca308410ef7eaeb2
+ *    (item: 0.5 tTARI, reserve 0.1 tTARI, deadline epoch 13565).
  *
  * What is NOT live here (honest limit):
  *  - Placing a bid or settling from this page needs a wallet that can sign
@@ -35,7 +35,7 @@
   var TEMPLATE_ADDRESS =
     'template_796bddcf6295a0ffb520d61518c12b53a6b74341ea48b0918933ead2e4e51b94';
   var LIVE_AUCTION_COMPONENT =
-    'component_8eb52896ab373904627bde309f402269076fd9f5cddd215197bafa2d7d4b8265';
+    'component_742a32ebb0561fb0a26e4526f104dd9a2d586db694e4919fca308410ef7eaeb2';
 
   var NOT_CONNECTED =
     'Live mode is not connected. This app is running in demo mode on a simulated marketplace.';
